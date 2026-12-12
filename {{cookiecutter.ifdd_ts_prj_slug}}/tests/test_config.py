@@ -95,6 +95,20 @@ def test_dashboard(path):
     assert used <= DATASOURCE_UIDS, used - DATASOURCE_UIDS
 
 
+def test_instant_queries_look_over_the_dashboard_range():
+    """An instant query sees only the last 5 minutes before "now" (VictoriaMetrics);
+    series with samples every 15 minutes (ct ts-climate) would show "No data"."""
+    found = []
+    for path in dashboards():
+        for panel in json.loads(path.read_text())["panels"]:
+            for target in panel.get("targets", []):
+                if target.get("instant") and "expr" in target:
+                    found.append((path.name, panel["title"], target["expr"]))
+    assert found
+    short = [f"{name}: {title}" for name, title, expr in found if "[$__range]" not in expr]
+    assert not short, short
+
+
 def test_dashboard_uids_unique():
     uids = [json.loads(p.read_text())["uid"] for p in dashboards()]
     assert len(uids) == len(set(uids))
