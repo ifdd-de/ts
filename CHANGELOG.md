@@ -6,6 +6,9 @@
 - Grafana 13.4.0 (before 13.3.1), VictoriaMetrics v1.158.0 (before v1.157.0),
   Infinity plugin 4.1.9 (before 4.1.8; `plugins.lock` with the SHA-256 of the
   release zips; the plugin declares Grafana 12.2.5 or later).
+- VictoriaMetrics v1.158.0 refuses `GET` at state-changing endpoints: the
+  CI flushes with `POST /internal/force_flush`, the operations docs name
+  `POST` for `/snapshot/create`.
 
 ## [26.11.11] - 2026-11-24
 

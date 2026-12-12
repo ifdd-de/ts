@@ -31,7 +31,7 @@ docker compose -f docker-compose-production.yml logs -f grafana victoriametrics
 ## Data and backup
 
 All series are in `IFDD_TS_VM_DATA_DIR`. Back it up consistently with a
-snapshot (`/snapshot/create` of VictoriaMetrics) or the separate tool
+snapshot (a `POST` to `/snapshot/create` of VictoriaMetrics) or the separate tool
 vmbackup; a plain copy of the running directory is not consistent. Grafana
 keeps only users and sessions in its volume `grafana-data`. Keep `.env` and
 `secrets/` as well.
