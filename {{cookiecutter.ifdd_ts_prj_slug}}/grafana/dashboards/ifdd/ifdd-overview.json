@@ -40,7 +40,7 @@
       "id": 1,
       "type": "table",
       "title": "Objects with time series",
-      "description": "One row per object. The link opens the object dashboard or the JSON-LD object itself.",
+      "description": "One row per object with a sample in the time range of the dashboard. The link opens the object dashboard or the JSON-LD object itself.",
       "gridPos": {
         "x": 0,
         "y": 0,
@@ -59,7 +59,7 @@
             "uid": "ifdd-ts-vm"
           },
           "editorMode": "code",
-          "expr": "count by (ifdd_id) ({ifdd_id!=\"\"})",
+          "expr": "count by (ifdd_id) (last_over_time({ifdd_id!=\"\"}[$__range]))",
           "format": "table",
           "instant": true,
           "range": false

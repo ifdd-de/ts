@@ -9,6 +9,12 @@
 - VictoriaMetrics v1.158.0 refuses `GET` at state-changing endpoints: the
   CI flushes with `POST /internal/force_flush`, the operations docs name
   `POST` for `/snapshot/create`.
+- Re-tagged on 2026-12-12 with this fix: the tables "Objects with time
+  series" (ifdd-overview) and "Series of this object" (ifdd-object) query
+  `last_over_time(...[$__range])` instead of the bare selector. An instant
+  query of VictoriaMetrics sees only the last 5 minutes, so series with a
+  sample every 15 minutes showed "No data" most of the time. A static test
+  requires the dashboard range in every instant query.
 
 ## [26.11.11] - 2026-11-24
 

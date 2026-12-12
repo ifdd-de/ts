@@ -237,7 +237,7 @@
       "id": 3,
       "type": "table",
       "title": "Series of this object",
-      "description": "Metric, property and unit of every series of the object.",
+      "description": "Metric, property and unit of every series of the object with a sample in the time range of the dashboard.",
       "gridPos": {
         "x": 14,
         "y": 11,
@@ -256,7 +256,7 @@
             "uid": "ifdd-ts-vm"
           },
           "editorMode": "code",
-          "expr": "count by (__name__, ifdd_property, ifdd_unit) ({ifdd_id=\"$object\"})",
+          "expr": "count by (__name__, ifdd_property, ifdd_unit) (last_over_time({ifdd_id=\"$object\"}[$__range]))",
           "format": "table",
           "instant": true,
           "range": false
