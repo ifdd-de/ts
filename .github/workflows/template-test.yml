@@ -93,7 +93,8 @@ jobs:
         run: |
           vm() { docker compose -f docker-compose-production.yml exec -T victoriametrics "$@"; }
           vm wget -q -O /dev/null --post-data 'ifdd_check{ifdd_id="x"} 1' http://127.0.0.1:8428/api/v1/import/prometheus
-          vm wget -q -O /dev/null http://127.0.0.1:8428/internal/force_flush
+          # VictoriaMetrics v1.158.0 refuses GET at state-changing endpoints
+          vm wget -q -O /dev/null --post-data '' http://127.0.0.1:8428/internal/force_flush
           test -n "$(find vm_data -type f -print -quit)"
       - name: every file belongs to the user, who can delete them
         working-directory: out/ifdd-ts

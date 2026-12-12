@@ -2,5 +2,5 @@
 # One line per plugin and platform; the checksum is the SHA-256 of the zip.
 #
 # id                              version  platform     sha256                                                            url
-yesoreyeram-infinity-datasource   4.1.8    linux_amd64  e637e1d8e4a5245e4d0ae6a9f5ff26e3aeedb9a0fad994ea43fe24bfb3f3ffcb  https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.8/yesoreyeram-infinity-datasource-4.1.8.linux_amd64.zip
-yesoreyeram-infinity-datasource   4.1.8    linux_arm64  0b366b0051264a2558da5173123acb53775884ea8a81c45e2db92eb149fc3655  https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.8/yesoreyeram-infinity-datasource-4.1.8.linux_arm64.zip
+yesoreyeram-infinity-datasource   4.1.9    linux_amd64  b7d9e7219e26f655c9b03dc19c3d58bd2c4243c5b603956dab34c1c299c3cbe4  https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.9/yesoreyeram-infinity-datasource-4.1.9.linux_amd64.zip
+yesoreyeram-infinity-datasource   4.1.9    linux_arm64  91fb7a81cbe9290186113cca68e454ca5e11521ee1db6fe2a6d652cb3a44c888  https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.9/yesoreyeram-infinity-datasource-4.1.9.linux_arm64.zip
