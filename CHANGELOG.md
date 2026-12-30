@@ -1,5 +1,9 @@
 # Changelog
 
+## [26.12.13] - 2026-12-31
+
+- Version aligned across all ifdd-de repositories (26.12.13).
+
 ## [26.12.12] - 2026-12-13
 
 - Version aligned across all ifdd-de repositories (26.12.12).
