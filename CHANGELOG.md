@@ -1,5 +1,14 @@
 # Changelog
 
+## [26.12.14] - 2026-12-31
+
+- Version aligned across all ifdd-de repositories (26.12.14).
+- Grafana 13.4.1 (before 13.4.0), a security release: CVE-2026-142621 let users
+  with the role Viewer crash Grafana and possibly run code in it.
+- VictoriaMetrics v1.159.0 (before v1.158.0), built with a newer Go.
+- CI: apt no longer reads the Microsoft packages of the runner image, which
+  sometimes answer 403; downloads are tried again.
+
 ## [26.12.13] - 2026-12-31
 
 - Version aligned across all ifdd-de repositories (26.12.13).
